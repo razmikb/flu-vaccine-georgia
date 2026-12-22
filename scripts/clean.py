@@ -1,4 +1,4 @@
-"""data/original.csv (exact PDF wording) -> cleaned rows. Used once per new official list."""
+"""data/original.csv (wording of the official list) -> cleaned rows. Used once per new official list."""
 import csv, re, sys
 from pathlib import Path
 

@@ -20,7 +20,7 @@ L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
   maxZoom: 19,
   attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
 }).addTo(map);
-map.attributionControl.setPrefix(false);
+map.attributionControl.setPrefix('<a href="https://github.com/razmikb/flu-vaccine-georgia" target="_blank" rel="noopener noreferrer">GitHub</a>');
 
 const clusters = L.markerClusterGroup({
   showCoverageOnHover: false,
