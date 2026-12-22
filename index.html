@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>სად ავიცრა გრიპზე? – ვაქცინაციის ადგილები საქართველოში</title>
+  <meta name="description" content="იპოვეთ გრიპის საწინააღმდეგო ვაქცინაციის უახლოესი ადგილი საქართველოში: რუკა, ძებნა და მარშრუტი.">
+  <meta name="theme-color" content="#0b6b5d">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b6b5d'/%3E%3Cpath d='M16 8v16M8 16h16' stroke='white' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha384-sHL9NAb7lN7rfvG5lfHpm643Xkcjzp4jFvuavGOndn6pjVqS6ny56CAt3nsEVT4H" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css" integrity="sha384-pmjIAcz2bAn0xukfxADbZIb3t8oRT9Sv0rvO+BR5Csr6Dhqq+nZs59P0pPKQJkEV" crossorigin="anonymous">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha384-cxOPjt7s7Iz04uaHJceBmS+qpjv2JkIHNVcuOrM+YHwZOmJGBXI00mdUXEq65HTH" crossorigin="anonymous"></script>
+  <script defer src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js" integrity="sha384-eXVCORTRlv4FUUgS/xmOyr66XBVraen8ATNLMESp92FKXLAMiKkerixTiBvXriZr" crossorigin="anonymous"></script>
+  <script type="module" src="app.js"></script>
+</head>
+<body data-view="map">
+  <header>
+    <div class="title">
+      <h1>სად ავიცრა გრიპზე?</h1>
+      <button type="button" class="link" id="about-open">საიტის შესახებ</button>
+    </div>
+    <div class="filters">
+      <input type="search" id="search" placeholder="დაწესებულება, ქუჩა ან ქალაქი" aria-label="ძებნა" autocomplete="off">
+      <select id="region" aria-label="რეგიონი"><option value="">ყველა რეგიონი</option></select>
+      <select id="district" aria-label="რაიონი" disabled><option value="">ყველა რაიონი</option></select>
+    </div>
+    <p class="notice" id="notice" role="status" hidden></p>
+  </header>
+  <main>
+    <div class="map-wrap">
+      <div id="map" aria-label="ვაქცინაციის ადგილების რუკა"></div>
+      <p class="privacy">თქვენს მდებარეობას არ ვინახავთ – ის მხოლოდ თქვენს ბრაუზერში გამოიყენება.</p>
+      <section id="card" aria-label="არჩეული ადგილი" hidden>
+        <button type="button" id="card-close" aria-label="დახურვა">×</button>
+        <div id="card-body" aria-live="polite"></div>
+        <p class="hint" id="card-hint" hidden>ზუსტი შენობა რუკაზე ვერ დავადგინეთ. წასვლამდე გადაამოწმეთ მისამართი.</p>
+        <a class="go" id="card-go" target="_blank" rel="noopener noreferrer">მარშრუტი</a>
+      </section>
+    </div>
+    <section id="panel" aria-label="ადგილების სია">
+      <div class="bar"><span id="count" role="status"></span><button type="button" class="link" id="clear" hidden>გასუფთავება</button></div>
+      <p class="empty" id="empty" hidden>ვერაფერი მოიძებნა. სცადეთ სხვა სიტყვა ან გაასუფთავეთ ფილტრები.</p>
+      <ul id="list"></ul>
+    </section>
+    <div class="actions">
+      <button type="button" id="near">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="6"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg>
+        <span id="near-text">ჩემთან ახლოს</span>
+      </button>
+      <div class="switch" role="group" aria-label="ხედი">
+        <button type="button" id="show-map" aria-pressed="true">რუკა</button>
+        <button type="button" id="show-list" aria-pressed="false">სია</button>
+      </div>
+    </div>
+  </main>
+  <dialog id="about" aria-label="საიტის შესახებ">
+    <h2 tabindex="-1" autofocus>ეს არ არის ოფიციალური სამთავრობო საიტი</h2>
+    <p>საიტი გეხმარებათ, იპოვოთ გრიპის საწინააღმდეგო ვაქცინაციის უახლოესი ადგილი.</p>
+    <h2>საიდან არის მონაცემები</h2>
+    <p>წყარო: 2026–2027 წლების სეზონის გრიპის საწინააღმდეგო ვაქცინაციის სერვისის მიმწოდებელთა სია, განახლებული 20.10.2026.</p>
+    <p>სიაში ტელეფონი და სამუშაო საათები მითითებული არ არის. წასვლამდე გადაამოწმეთ დაწესებულებასთან.</p>
+    <p>„მიახლოებითი მდებარეობა“ ნიშნავს, რომ ზუსტი შენობა რუკაზე ვერ დავადგინეთ. თუ ქუჩაც ვერ ვიპოვეთ, რუკაზე მხოლოდ დასახლებაა ნაჩვენები.</p>
+    <h2>კონფიდენციალურობა</h2>
+    <p>ჩვენ არ ვაგროვებთ და არ ვინახავთ თქვენს მონაცემებს. საიტს არ აქვს ანგარიშები, ქუქი-ფაილები ან სტატისტიკის პროგრამები. მდებარეობა მხოლოდ თქვენს ბრაუზერში გამოიყენება და გვერდის დახურვისას ქრება.</p>
+    <p>რუკა OpenStreetMap-იდან იტვირთება, რუკის პროგრამა – unpkg-იდან, საიტი კი GitHub-ზეა განთავსებული. ამ სერვისებმა, როგორც ნებისმიერმა საიტმა, შეიძლება დაინახონ თქვენი IP მისამართი, OpenStreetMap-მა კი – რუკის ის ნაწილიც, რომელსაც ათვალიერებთ. „მარშრუტი“ Google Maps-ს ხსნის.</p>
+    <button type="button" class="go" id="about-close">დახურვა</button>
+  </dialog>
+</body>
+</html>

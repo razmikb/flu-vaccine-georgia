@@ -1,0 +1,7 @@
+.env
+.env.*
+.claude/
+__pycache__/
+node_modules/
+*.pdf
+.DS_Store
