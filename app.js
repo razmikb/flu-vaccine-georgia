@@ -5,7 +5,8 @@ const $ = (id) => document.getElementById(id);
 const GEORGIA = [[41.05, 41.5], [43.25, 46.6]];
 const state = { places: [], me: null, selected: null };
 
-const map = L.map("map", { zoomControl: false, minZoom: 5.5 });
+// minZoom must be a whole number: otherwise markercluster never draws a lone pin.
+const map = L.map("map", { zoomControl: false, minZoom: 5 });
 
 // Whole-number zoom levels leave Georgia tiny on phones, so this one view may use an in-between level.
 function showGeorgia() {
@@ -23,6 +24,7 @@ map.attributionControl.setPrefix(false);
 
 const clusters = L.markerClusterGroup({
   showCoverageOnHover: false,
+  animate: false, // a new search during the animation can lose pins
   maxClusterRadius: 46,
   iconCreateFunction: (c) => L.divIcon({ className: "cluster", html: `<span>${c.getChildCount()}</span>`, iconSize: [42, 42] }),
 }).addTo(map);
@@ -59,6 +61,7 @@ function setView(view) {
 }
 
 function closeCard() {
+  if (state.selected) clusters.addLayer(state.selected.marker);
   state.selected = null;
   state.highlight?.remove();
   $("card").hidden = true;
@@ -68,7 +71,8 @@ function closeCard() {
 function select(place, { move = true } = {}) {
   closeCard();
   state.selected = place;
-  // A pin of its own, outside the clusters, so the chosen place is always visible.
+  // Swap the normal pin for one outside the clusters, so the chosen place is always visible, once.
+  clusters.removeLayer(place.marker);
   state.highlight = L.marker(place.marker.getLatLng(), { icon: pin(place, true), zIndexOffset: 1000, interactive: false, keyboard: false }).addTo(map);
   $("card-body").replaceChildren();
   describe(place, $("card-body"));
@@ -106,7 +110,7 @@ function render({ fit = false } = {}) {
   const found = visiblePlaces();
   if (state.selected && !found.includes(state.selected)) closeCard();
   clusters.clearLayers();
-  clusters.addLayers(found.map((p) => p.marker));
+  clusters.addLayers(found.filter((p) => p !== state.selected).map((p) => p.marker));
   $("count").textContent = `${found.length} ადგილი${state.me ? " · უახლოესი პირველია" : ""}`;
   $("empty").hidden = found.length > 0;
   $("list").replaceChildren(...found.map((p) => {
