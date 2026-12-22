@@ -85,6 +85,7 @@ dialog h2 { font-size: 1.05rem; margin: 18px 0 4px; }
 dialog h2:first-child { margin-top: 0; }
 dialog h2:focus { outline: 0; }
 dialog p { margin: 0 0 8px; }
+dialog p a { color: var(--green); text-underline-offset: 3px; }
 dialog .go { width: 100%; border: 0; }
 
 @media (min-width: 820px) {
