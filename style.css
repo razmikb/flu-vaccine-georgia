@@ -1,6 +1,7 @@
 :root {
   --ink: #17322f; --soft: #56706c; --line: #d9e3e0; --paper: #fff; --mist: #f2f6f5;
-  --green: #0b6b5d; --green-dark: #07503f; --tint: #e2f0ec; --amber: #8a5200; --amber-tint: #fdf0da; --me: #1f5fd0;
+  /* --green is for fills only, with --on-green on top; green text and links use --green-dark */
+  --green: #22c55e; --green-hover: #1db053; --on-green: #06301a; --green-dark: #166534; --tint: #dcfce7; --amber: #8a5200; --amber-tint: #fdf0da; --me: #1f5fd0;
   color-scheme: light;
   font-family: "Noto Sans Georgian", "Helvetica Neue", "Segoe UI", Roboto, system-ui, sans-serif;
 }
@@ -15,7 +16,7 @@ button { cursor: pointer; }
 header { background: var(--paper); padding: 10px 14px; border-bottom: 1px solid var(--line); z-index: 2; }
 .title { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
 h1 { font-size: 1.2rem; line-height: 1.25; margin: 0; }
-.link { background: none; border: 0; color: var(--green); text-decoration: underline; text-underline-offset: 3px; padding: 8px 0; min-height: 44px; font-size: .9rem; white-space: nowrap; }
+.link { background: none; border: 0; color: var(--green-dark); text-decoration: underline; text-underline-offset: 3px; padding: 8px 0; min-height: 44px; font-size: .9rem; white-space: nowrap; }
 .filters { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 .filters input { grid-column: 1 / -1; }
 .filters input, .filters select { width: 100%; min-width: 0; height: 44px; padding: 0 12px; border: 1px solid #a9bcb7; border-radius: 10px; background: var(--paper); }
@@ -45,9 +46,9 @@ main { flex: 1; min-height: 0; display: flex; flex-direction: column; position: 
 
 .actions { position: absolute; left: 0; right: 0; bottom: 0; z-index: 900; display: flex; gap: 8px; padding: 10px 12px calc(12px + env(safe-area-inset-bottom)); pointer-events: none; }
 .actions > * { pointer-events: auto; }
-#near { flex: 1; min-height: 52px; border: 0; border-radius: 14px; background: var(--green); color: #fff; font-weight: 650; font-size: 1.05rem; display: flex; align-items: center; justify-content: center; gap: 9px; box-shadow: 0 3px 12px rgb(10 50 44 / 28%); }
-#near:hover { background: var(--green-dark); }
-#near:disabled { background: #4b7f76; }
+#near { flex: 1; min-height: 52px; border: 0; border-radius: 14px; background: var(--green); color: var(--on-green); font-weight: 650; font-size: 1.05rem; display: flex; align-items: center; justify-content: center; gap: 9px; box-shadow: 0 3px 12px rgb(10 50 44 / 28%); }
+#near:hover { background: var(--green-hover); }
+#near:disabled { background: #a5e6bd; }
 .switch { display: flex; background: var(--paper); border-radius: 14px; padding: 4px; box-shadow: 0 3px 12px rgb(10 50 44 / 22%); }
 .switch button { border: 0; background: none; border-radius: 10px; min-width: 56px; min-height: 44px; }
 .switch [aria-pressed="true"] { background: var(--tint); color: var(--green-dark); font-weight: 650; }
@@ -61,18 +62,18 @@ main { flex: 1; min-height: 0; display: flex; flex-direction: column; position: 
 #card-body { display: flex; flex-direction: column; gap: 2px; padding-right: 40px; }
 #card-close { position: absolute; right: 4px; top: 4px; width: 44px; height: 44px; border: 0; background: none; font-size: 1.5rem; line-height: 1; color: var(--soft); }
 .hint { margin: 8px 0 0; font-size: .86rem; color: var(--soft); }
-.go { display: flex; align-items: center; justify-content: center; min-height: 46px; margin-top: 12px; border-radius: 11px; background: var(--green); color: #fff; font-weight: 650; text-decoration: none; }
-.go:hover { background: var(--green-dark); }
+.go { display: flex; align-items: center; justify-content: center; min-height: 46px; margin-top: 12px; border-radius: 11px; background: var(--green); color: var(--on-green); font-weight: 650; text-decoration: none; }
+.go:hover { background: var(--green-hover); }
 
 .pin span { position: absolute; left: 3px; top: 1px; width: 24px; height: 24px; border-radius: 50% 50% 50% 0; transform: rotate(-45deg); background: var(--green); border: 2px solid #fff; box-shadow: 0 1px 4px rgb(0 0 0 / 45%); }
-.pin span::after { content: ""; position: absolute; inset: 6px; border-radius: 50%; background: #fff; }
+.pin span::after { content: ""; position: absolute; inset: 6px; border-radius: 50%; background: var(--on-green); }
 .pin.approx span { background: #fff; border-color: var(--amber); }
 .pin.approx span::after { background: var(--amber); }
 .pin.active { z-index: 1000 !important; transition: none !important; }
 .pin.active span { transform: rotate(-45deg) scale(1.35); transform-origin: 0 100%; background: var(--ink); border-color: #fff; }
 .pin.active span::after { background: #fff; }
-.cluster { background: rgb(11 107 93 / 28%); border-radius: 50%; display: grid; place-items: center; }
-.cluster span { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--green); color: #fff; font-weight: 650; font-size: .88rem; }
+.cluster { background: rgb(34 197 94 / 35%); border-radius: 50%; display: grid; place-items: center; }
+.cluster span { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--green); color: var(--on-green); font-weight: 650; font-size: .88rem; }
 .me { background: var(--me); border: 3px solid #fff; border-radius: 50%; box-shadow: 0 0 0 6px rgb(31 95 208 / 25%); }
 .leaflet-bar a { width: 40px !important; height: 40px !important; line-height: 40px !important; color: var(--ink) !important; }
 /* keep the required map credit clear of the buttons */
@@ -85,7 +86,7 @@ dialog h2 { font-size: 1.05rem; margin: 18px 0 4px; }
 dialog h2:first-child { margin-top: 0; }
 dialog h2:focus { outline: 0; }
 dialog p { margin: 0 0 8px; }
-dialog p a { color: var(--green); text-underline-offset: 3px; }
+dialog p a { color: var(--green-dark); text-underline-offset: 3px; }
 dialog .go { width: 100%; border: 0; }
 
 @media (min-width: 820px) {
